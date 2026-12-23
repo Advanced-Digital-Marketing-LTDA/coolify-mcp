@@ -17,6 +17,7 @@ jobs:
   adversarial-review:
     runs-on: ubuntu-latest
     env:
+      CLAUDE_CODE_EFFORT_LEVEL: xhigh
       HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - if: env.HAS_KEY != 'true'
@@ -47,7 +48,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           set -o pipefail
-          adversarial-review --provider claude --base "origin/$BASE_REF" \
+          adversarial-review --provider claude --model claude-haiku-5-5 --base "origin/$BASE_REF" \
             --passes 2 --verify --fail-on-empty | tee -a "$GITHUB_STEP_SUMMARY"
 
   pr-review-toolkit:
