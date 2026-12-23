@@ -29,3 +29,24 @@ jobs:
       - run: npm run mutation
       - run: npm run smoke
       - run: npm run smoke:docker
+
+  verify-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Fail new and changed tests that detect nothing
+        uses: Advanced-Digital-Marketing-LTDA/workflows/verify-tests@4fc7d33477acfd26dacb8598e6ecd48d67ba27c8
+        with:
+          base: origin/${{ github.base_ref }}
+          tests: 'test/**/*.test.ts'
+          config: stryker.verify-tests.config.mjs
