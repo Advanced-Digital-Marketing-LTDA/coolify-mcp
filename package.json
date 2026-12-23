@@ -25,9 +25,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "^10.0.0",
-    "@stryker-mutator/typescript-checker": "^10.0.0",
-    "@stryker-mutator/vitest-runner": "^10.0.0",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/typescript-checker": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "tsx": "^4.23.15",
