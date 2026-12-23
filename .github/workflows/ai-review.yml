@@ -16,6 +16,7 @@ permissions:
 jobs:
   adversarial-review:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       CLAUDE_CODE_EFFORT_LEVEL: xhigh
       HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
