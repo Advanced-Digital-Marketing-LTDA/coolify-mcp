@@ -49,7 +49,7 @@ jobs:
         run: |
           set -o pipefail
           adversarial-review --provider claude --model claude-haiku-5-5 --base "origin/$BASE_REF" \
-            --passes 2 --verify --fail-on-empty | tee -a "$GITHUB_STEP_SUMMARY"
+            --timeout 600 --passes 2 --verify --fail-on-empty | tee -a "$GITHUB_STEP_SUMMARY"
 
   pr-review-toolkit:
     runs-on: ubuntu-latest
