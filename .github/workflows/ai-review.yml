@@ -16,8 +16,8 @@ permissions:
 jobs:
   adversarial-review:
     runs-on: ubuntu-latest
-    # Covers two passes and up to 10 finding checks at 10 minutes each.
-    timeout-minutes: 120
+    # Two passes and up to 10 finding checks at 10 minutes each, plus 15 for setup.
+    timeout-minutes: 135
     env:
       CLAUDE_CODE_EFFORT_LEVEL: xhigh
       HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
