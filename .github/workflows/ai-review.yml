@@ -17,7 +17,7 @@ jobs:
   adversarial-review:
     runs-on: ubuntu-latest
     env:
-      CLAUDE_CODE_EFFORT_LEVEL: xhigh
+      CLAUDE_CODE_EFFORT_LEVEL: medium
       HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - if: env.HAS_KEY != 'true'
