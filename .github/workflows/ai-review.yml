@@ -11,46 +11,9 @@ concurrency:
 permissions:
   contents: read
 
-# Both jobs need the CLAUDE_CODE_OAUTH_TOKEN repository secret. Without it (or on a
-# fork PR, which gets no secrets) they skip with a notice instead of failing.
+# It needs the CLAUDE_CODE_OAUTH_TOKEN repository secret. Without it (or on a
+# fork PR, which gets no secrets) it skips with a notice instead of failing.
 jobs:
-  adversarial-review:
-    runs-on: ubuntu-latest
-    env:
-      CLAUDE_CODE_EFFORT_LEVEL: medium
-      HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
-    steps:
-      - if: env.HAS_KEY != 'true'
-        run: echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set; skipping adversarial-review."
-      - if: env.HAS_KEY == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - if: env.HAS_KEY == 'true'
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 22
-      - if: env.HAS_KEY == 'true'
-        name: Install the claude CLI and adversarial-review
-        # --ignore-scripts skips lifecycle scripts; the claude wrapper's postinstall only
-        # links the native binary, so install that package and put it on PATH directly.
-        # Neither package has npm dependencies, so there is no transitive tree to lock.
-        run: |
-          npm install -g --ignore-scripts @anthropic-ai/claude-code-linux-x64@2.1.301 adversarial-review@2.11.1
-          CLAUDE_DIR="$(npm root -g)/@anthropic-ai/claude-code-linux-x64"
-          "$CLAUDE_DIR/claude" --version
-          echo "$CLAUDE_DIR" >> "$GITHUB_PATH"
-      - if: env.HAS_KEY == 'true'
-        name: adversarial-review --passes 2 --verify
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          set -o pipefail
-          adversarial-review --provider claude --model claude-haiku-5-5 --base "origin/$BASE_REF" \
-            --timeout 600 --passes 2 --verify --fail-on-empty | tee -a "$GITHUB_STEP_SUMMARY"
-
   pr-review-toolkit:
     runs-on: ubuntu-latest
     permissions:

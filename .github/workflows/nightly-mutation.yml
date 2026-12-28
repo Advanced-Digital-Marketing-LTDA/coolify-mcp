@@ -1,0 +1,34 @@
+name: Nightly mutation tests
+
+# A random half of all the code, new each night. Weak spots go to one issue.
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-mutation
+
+jobs:
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Mutation test a random half of all the code
+        uses: Advanced-Digital-Marketing-LTDA/workflows/mutation-tests@b7c51ce179d3837abbc9ed3c3a5ab05f1aacd549
+        with:
+          mode: nightly
