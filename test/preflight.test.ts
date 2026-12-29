@@ -58,7 +58,7 @@ describe("activation preflight", () => {
     ["COOLIFY_ORIGIN", "https://coolify.test."],
     ["COOLIFY_TARGET_SERVER_NAME", "AI Agent"],
     ["COOLIFY_ORIGIN", "https://coolify.example.invalid"],
-    ["COOLIFY_ORIGIN", "http://169.58.185.96:8000"],
+    ["COOLIFY_ORIGIN", "http://8.8.8.8:8000"],
     ["OIDC_ISSUER", "http://login.bridge-owner.dev"],
     ["OIDC_ISSUER", "https://identity.example.com/realms/owner"],
     ["OIDC_ISSUER", "https://issuer.test"],

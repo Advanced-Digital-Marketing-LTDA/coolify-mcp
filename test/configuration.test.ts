@@ -16,7 +16,7 @@ describe("application configuration writes", () => {
 
   it("rejects unsafe origins, path identifiers, fields, and control characters", async () => {
     const request = vi.fn();
-    const writer = new CoolifyApplicationConfigWriter("http://169.58.185.96:8000", "synthetic-token", request as typeof fetch);
+    const writer = new CoolifyApplicationConfigWriter("http://8.8.8.8:8000", "synthetic-token", request as typeof fetch);
     await expect(writer.update("app-one", "description", "x")).rejects.toThrow();
     expect(request).not.toHaveBeenCalled();
     expect(validateApplicationConfig("manual_webhook_secret_github", "x")).toBe(false);

@@ -84,7 +84,7 @@ describe("activation and server pin", () => {
   it("requires the final trusted HTTPS origin and configured OIDC client for hosted activation", () => {
     const ready = { origin: "https://coolify.example.test", publicOrigin: "https://mcp.example.test", oidcIssuer: "https://id.example.test/tenant", oidcClientId: "client", oidcClientSecret: "synthetic-secret", targetServerName: "AI Agents", targetServerUuid: "pcrionkfci16zmkssngc6vaa", ownerSubject: "owner-subject", apiToken: "synthetic-token" };
     expect(isHostedConfigured(ready)).toBe(true);
-    expect(isHostedConfigured({ ...ready, publicOrigin: "http://169.58.185.96:8000" })).toBe(false);
+    expect(isHostedConfigured({ ...ready, publicOrigin: "http://8.8.8.8:8000" })).toBe(false);
     expect(isHostedConfigured({ ...ready, oidcClientSecret: "" })).toBe(false);
     expect(isHostedConfigured({ ...ready, oidcIssuer: "" })).toBe(false);
     expect(isHostedConfigured({ ...ready, oidcClientId: " " })).toBe(false);
