@@ -12,3 +12,11 @@ Run these inside Claude Code before a change costs a CI run.
 - Before every push: run the `adversarial-review` project skill (`npx adversarial-review --base main`).
 - Changes to auth, owner-scoping or tests: also run gstack `/cso` and `/test-audit`. gstack installs per user, not per repo: `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup` (needs Bun).
 - Once a task carries a spec: run Warp `validate-changes-match-specs` (`npx skills add https://github.com/warpdotdev/common-skills --skill validate-changes-match-specs`).
+
+## Test rule
+Test core behavior, not examples.
+- Test each function or feature on its own, over many generated inputs.
+- Check invariants (rules that must always hold) and metamorphic properties (change one input, check that the result moves the right way).
+- Never tie a test to one specific example, record, date, seed or exact output.
+- Every test must fail when the behavior it covers is broken.
+- Write a few tests that cover a behavior, not many that each cover one case.
