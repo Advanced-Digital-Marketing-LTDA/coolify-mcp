@@ -5,3 +5,7 @@ Change only what I explicitly ask you to change. Never remove, restyle, or "clea
 
 ## Confirm first
 For any task that modifies something (files, sites, code, settings), first list exactly what you will change and what you will leave untouched, then wait for my approval before doing it.
+
+## Tests
+
+Test core mechanics, not scenarios. Test each mechanic in isolation with invariants (rules that always hold) and metamorphic properties (change one input, check the direction of the result) over generated inputs. Never assert on one named scenario, date, seed or exact outcome. Every test must fail when its mechanic is broken.
