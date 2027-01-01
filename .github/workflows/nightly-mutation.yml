@@ -3,7 +3,8 @@ name: Nightly mutation tests
 # A random half of all the code, new each night. Weak spots go to one issue.
 on:
   schedule:
-    - cron: '37 9 * * *'
+    # GitHub starts these about 8 hours late, so this aims at the early morning in São Paulo.
+    - cron: '37 1 * * *'
   workflow_dispatch:
 
 permissions:
